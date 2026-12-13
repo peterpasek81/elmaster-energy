@@ -440,12 +440,12 @@ const mk={
   p.push(...boxs([1.38,-.72,.2],[.13,.2,.07]),...edges([1.38,-.72,.2],[.13,.2,.07],.008));const C=[pt(-1.2,-.7),pt(1.2,-.7),[1.38,-.5,.2]];p.push(bar(C[1],C[2],.008));
   for(const [u,v] of [[-.6,.1],[.1,.3],[.7,-.1],[-.1,-.3]])run.push([S,pt(u,v)]);run.push(C);
   return {parts:p,cam:-.42,name:'Fotowoltaika',run}},
- ladowarka(){const p=[],c=[-.62,-.16,0],h=[.3,.9,.2],B=[.62,-.5,0],H=[.46,.56,.26],b1=blt(-.62,-.3,.0021),b2=blt(.62,-.52,.0026),sc=[[-.8,.28],[-.44,.28],[-.44,.56],[-.8,.56]],ol=(P,z)=>P.map((q,i)=>{const e=P[(i+1)%P.length];return bar([...q,z],[...e,z],.011)});
-  p.push(...boxs(c,h,[b1,sc]),...edges(c,h,.012),...ol(b1,.21),...ol(sc,.21),...boxs([-.62,-1.1,0],[.4,.035,.3]));
-  p.push(...boxs(B,H,[b2]),...edges(B,H,.012),...ol(b2,.27),...boxs([.62,-1.1,0],[.54,.035,.34]));
+ ladowarka(){const p=[],c=[-.62,-.16,0],h=[.3,.9,.2],B=[.62,-.5,0],H=[.46,.56,.26],lit=(cx,cy,k)=>[BOLT,ML].map(P=>P.map(p=>[cx+(p[0]-660)*k,cy-(p[1]-367)*k])),[b1,m1]=lit(-.62,-.3,.0017),[b2,m2]=lit(.61,-.5,.0025),sc=[[-.8,.28],[-.44,.28],[-.44,.56],[-.8,.56]],ol=(P,z)=>P.map((q,i)=>{const e=P[(i+1)%P.length];return bar([...q,z],[...e,z],.011)});
+  p.push(...boxs(c,h,[b1,m1,sc]),...edges(c,h,.012),...ol(b1,.21),...ol(sc,.21),...boxs([-.62,-1.1,0],[.4,.035,.3]));
+  p.push(...boxs(B,H,[b2,m2]),...edges(B,H,.012),...ol(b2,.27),...boxs([.62,-1.1,0],[.54,.035,.34]));
   for(const y of [-.02,.06])p.push(bar([.3,y+.02,.0],[.94,y+.02,0],.012));
   const cab=[...bez([-.32,.22],[.02,.3],[-.2,-.86],[.06,-.84],16),...bez([.06,-.84],[.26,-.82],[.02,-.2],[.16,-.2],10),[.16,-.2]].map(q=>[q[0],q[1],.06]);
-  p.push(...line(cab,.018));return {parts:p,cam:-.34,name:'Ładowanie i magazyny energii',run:[cab],mark:[[b1,.22],[b2,.28],[sc,.22]].map(([P,z])=>P.map(q=>[...q,z]))}}};
+  p.push(...line(cab,.018));return {parts:p,cam:-.34,name:'Ładowanie i magazyny energii',run:[cab],mark:[[m1,.22,1],[m2,.28,1],[b1,.22],[b2,.28],[sc,.22,2]].map(([P,z,c])=>[P.map(q=>[...q,z]),c])}}};
 const SH=[],P=Array.from({length:N},()=>[0,0,0]),OFF=Float32Array.from({length:N},()=>rn()*.4),DX=Float32Array.from({length:N*3},()=>rn()*2-1);
 const cv=$('#core'),cap=$('#cap'),PX=new Float32Array(N),PY=new Float32Array(N),PZ=new Float32Array(N),VS=new Uint8Array(N),CW=new Uint8Array(N),HOLD=6500,MO=2300;
 const names=Object.keys(mk),add=i=>{const m=mk[names[i]]();SH.push(Object.assign(m,spread(m.parts)));m.parts=null;if(i<names.length-1)setTimeout(()=>add(i+1),50)};
@@ -467,7 +467,7 @@ const draw=t=>{const d=Math.min(devicePixelRatio||1,2.5),w=cv.clientWidth,h=cv.c
  for(const [S,al] of [[a,1-m*3],[b,m*3-2]]){if(al<=0)continue;x.lineWidth=.6;for(const c of [0,1]){x.strokeStyle=`rgba(${c?'230,232,235':'255,193,7'},${.5*Math.min(1,al)})`;x.beginPath();for(let i=0;i<S.L.length;i+=2){const p=S.L[i],q=S.L[i+1];if(VS[p]&&VS[q]&&(CW[p]&CW[q])===c){x.moveTo(PX[p],PY[p]);x.lineTo(PX[q],PY[q])}}x.stroke()}if(a===b)break}
  const sc=Math.max(.75,Math.min(1.1,R/185));for(const c of [0,1])for(const l of [0,1]){x.fillStyle=c?(l?'#E6E8EB':'rgba(230,232,235,.62)'):l?'#FFC107':'rgba(255,193,7,.62)';x.beginPath();for(let i=0;i<N;i++){if(!VS[i]||CW[i]!==c||(PZ[i]>0?1:0)!==l)continue;const r=(l?1.2:.95)*sc;x.moveTo(PX[i]+r,PY[i]);x.arc(PX[i],PY[i],r,0,TAU)}x.fill()}
  // ostry obrys znaków na obudowach
- if(m===0&&a.mark){x.strokeStyle=`rgba(255,193,7,${RM?1:Math.min(1,(t-hold)/900)})`;x.lineWidth=1.8;x.lineJoin='round';for(const M of a.mark){x.beginPath();M.forEach((q,i)=>{const o=pr(...q);i?x.lineTo(o[0],o[1]):x.moveTo(o[0],o[1])});x.closePath();x.stroke()}}
+ if(m===0&&a.mark){const al=RM?1:Math.min(1,(t-hold)/900);x.lineWidth=1.8;x.lineJoin='round';for(const [M,c] of a.mark){const rgb=c===1?'230,232,235':'255,193,7';x.strokeStyle=`rgba(${rgb},${al})`;x.fillStyle=`rgba(${rgb},${al*(c===2?.15:1)})`;x.beginPath();M.forEach((q,i)=>{const o=pr(...q);i?x.lineTo(o[0],o[1]):x.moveTo(o[0],o[1])});x.closePath();x.fill();x.stroke()}}
  // impulsy prądu płynące po przewodach
  if(m===0&&!RM){const al=Math.min(1,(t-hold)/900);x.fillStyle=`rgba(230,232,235,${al})`;a.run.forEach((W,n)=>{const sp=.00034;for(let j=0;j<3;j++)for(let tr=0;tr<6;tr++){const u=((t*sp+j/3+n*.13)%1)-tr*.012;if(u<0)continue;const q=u*(W.length-1),i=Math.min(W.length-2,Math.floor(q)),fr=q-i,A=W[i],B=W[i+1],o=pr(A[0]+(B[0]-A[0])*fr,A[1]+(B[1]-A[1])*fr,A[2]+(B[2]-A[2])*fr),r=(2.9-tr*.4)*sc*o[3];x.beginPath();x.arc(o[0],o[1],r,0,TAU);x.fill()}})}
 };
