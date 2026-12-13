@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Master Energy</title>
+<meta name="claude:search" content="Szkic strony internetowej El Master Energy, firmy elektrycznej z Sosnowca. Pokazuje ofertę (instalacje elektryczne, fotowoltaika, magazyny energii, ładowarki, automatyka i BMS, generalne wykonawstwo), kalkulator mocy fotowoltaiki, przebieg współpracy, pytania i asystenta zbierającego zapytania. Ciemne tło, żółte akcenty, grafika z kropek.">
+<meta name="description" content="El Master Energy, firma elektryczna z Sosnowca. Instalacje elektryczne, fotowoltaika, magazyny energii, ładowarki, automatyka i BMS.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0F14'/%3E%3Cpath d='M47 8 39 13 14 35l2 2h5L8 58l31-27-4 14h11z' fill='%23FFC107'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* tylko kolory z brandingu: #0B0F14, #FFC107, #E6E8EB (i ich przezroczystości) */
+:root{color-scheme:dark;--k:#0B0F14;--y:#FFC107;--w:#E6E8EB;--w7:rgba(230,232,235,.74);--w2:rgba(230,232,235,.16);--w1:rgba(230,232,235,.06);--k7:rgba(11,15,20,.76);--k2:rgba(11,15,20,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--k);color:var(--w);font:400 17px/1.6 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-weight:700;font-size:clamp(34px,4.5vw,58px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+h3{font-weight:700;font-size:20px;line-height:1.3}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.light :focus-visible,.yellow :focus-visible{outline-color:var(--k)}
+.band{padding:clamp(64px,8vw,116px) max(5vw,20px)}.in{max-width:1240px;margin:0 auto}
+.light{background:var(--w);color:var(--k)}.yellow{background:var(--y);color:var(--k)}
+.lead{font-size:18px;max-width:62ch;margin-top:18px;color:var(--w7)}.light .lead,.yellow .lead{color:var(--k7)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;border:2px solid var(--y);background:var(--y);color:var(--k);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,193,7,.3)}
+.btn.line{background:transparent;color:var(--w);border-color:var(--w2)}.btn.line:hover{border-color:var(--y);box-shadow:none}
+.yellow .btn{background:var(--k);border-color:var(--k);color:var(--w)}.yellow .btn:hover{box-shadow:0 10px 30px rgba(11,15,20,.35)}
+/* kafelki: jedno wspólne żółte podświetlenie */
+.tile{position:relative;border:1.5px solid var(--w2);border-radius:16px;background:var(--w1);transition:border-color .25s,box-shadow .25s,transform .25s;overflow:hidden}
+.light .tile{border-color:var(--k2);background:transparent}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,193,7,.26),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.tile>*{position:relative}
+@media(hover:hover){.tile:hover{border-color:var(--y);box-shadow:0 14px 40px rgba(255,193,7,.2);transform:translateY(-3px)}.tile:hover::before{opacity:1}}
+/* nagłówek */
+.nav{position:fixed;inset:0 0 auto;z-index:20;padding:0 max(5vw,20px);transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.nav.on,.nav.open{background:rgba(11,15,20,.95);border-color:var(--w2)}
+.nav .in{display:flex;align-items:center;gap:28px;height:84px}
+.logo{display:block;flex:none;line-height:0}.logo svg{width:168px;height:auto}
+.nav ul{display:flex;gap:26px;margin-left:auto}.nav li a{text-decoration:none;font-weight:600;font-size:15px;padding:12px 0;border-bottom:2px solid transparent}.nav li a:hover{border-color:var(--y)}
+.nav .btn{min-height:46px;padding:0 20px;font-size:15px}
+.nav .btn{gap:0}.burger{display:none;width:46px;height:46px;border:1.5px solid var(--w2);border-radius:10px;background:none;cursor:pointer;padding:0;place-items:center}
+/* początek */
+.hero{position:relative;min-height:min(100svh,880px);display:grid;align-items:center;padding:112px max(5vw,20px) 96px;overflow:hidden;background:radial-gradient(60% 70% at 74% 48%,rgba(255,193,7,.11),transparent 70%)}
+.hero>.in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:24px}
+.from{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--y);margin-bottom:20px}
+.from svg{width:18px;height:24px;flex:none}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.stage{position:relative;height:min(68vh,620px);min-height:380px}.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.stage p{position:absolute;inset:auto 0 -14px;text-align:center;font-weight:600;font-size:15px;color:var(--w7)}
+.stripes{position:absolute;left:0;bottom:0;width:100%;height:56px}
+/* oferta */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:46px}
+.srv{padding:30px 28px 28px}.srv svg{width:58px;height:58px;display:block;margin-bottom:20px}
+.srv p{margin:10px 0 16px;color:var(--k7);font-size:16px}
+.srv li{padding:9px 0 9px 24px;border-top:1px solid var(--k2);font-size:15px;font-weight:600;position:relative}
+.srv li::before{content:"";position:absolute;left:0;top:15px;width:12px;height:11px;background:var(--k);clip-path:polygon(42% 0,100% 0,58% 100%,0 100%)}
+/* dla kogo */
+.who{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.tabs{display:grid;gap:10px;margin-top:34px}
+.tabs button{display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:64px;padding:0 22px;border-radius:12px;border:1.5px solid var(--w2);background:none;font-weight:700;font-size:18px;cursor:pointer}
+.tabs button:hover{border-color:var(--y)}.tabs button[aria-selected=true]{background:var(--y);border-color:var(--y);color:var(--k)}
+.tabs button::after{content:"";width:14px;height:20px;background:currentColor;clip-path:polygon(100% 0,0 58%,44% 58%,10% 100%,100% 40%,56% 40%)}
+.pane{padding:clamp(24px,3vw,40px)}.pane p{color:var(--w7);margin:12px 0 20px}
+.pane li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--w2);font-weight:600}
+.pane li::before{content:"";flex:none;width:14px;height:13px;margin-top:7px;background:var(--y);clip-path:polygon(42% 0,100% 0,58% 100%,0 100%)}
+/* kalkulator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.calc label{display:block;font-weight:700;margin-top:34px}.calc output.big{display:block;font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:8px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--k)}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--k)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:var(--w);border:8px solid var(--k)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--w);border:8px solid var(--k)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 30px;border-top:2px solid var(--k);padding-top:18px}
+.res dt{font-size:14px;font-weight:600}.res dd{font-weight:700;font-size:clamp(21px,2.4vw,30px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.roof{background:var(--k);border-radius:18px;padding:clamp(18px,2.4vw,30px)}
+.roof div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.roof i{aspect-ratio:3/5;border-radius:3px;border:1.5px solid rgba(230,232,235,.2);transition:background .25s,border-color .25s}
+.roof i.p{border-color:var(--w);background:linear-gradient(rgba(230,232,235,.5),rgba(230,232,235,.5)) 50% 0/1.5px 100% no-repeat,repeating-linear-gradient(0deg,rgba(230,232,235,.42) 0 1px,transparent 1px 20%),rgba(255,193,7,.34)}
+.roof p{color:var(--w7);font-size:14px;margin-top:16px}.note{font-size:14px;margin-top:18px;color:var(--k7);max-width:60ch}
+/* przebieg */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:64px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:3px;background:linear-gradient(90deg,var(--y),rgba(255,193,7,.2))}
+.steps li{position:relative;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--y);color:var(--k);font-weight:700;font-size:22px;margin-bottom:24px;box-shadow:0 0 0 10px var(--k)}
+.steps p{color:var(--w7);margin-top:8px;font-size:16px;padding-right:10px}
+/* realizacje */
+.jobs{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px;margin-top:46px}
+.job{min-height:330px;background:var(--k)!important;color:var(--w);display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.job>svg{position:absolute;inset:0;width:100%;height:100%}.job small{font-size:14px;color:var(--w7)}
+/* pytania */
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+details{border-top:1.5px solid var(--w2)}details:last-child{border-bottom:1.5px solid var(--w2)}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:72px;padding:14px 0;font-weight:700;font-size:18px;line-height:1.35;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--y);font-size:30px;font-weight:400;line-height:1;flex:none}details[open] summary::after{content:"–"}summary:hover{color:var(--y)}
+details p{color:var(--w7);padding:0 44px 24px 0}
+/* kontakt */
+.con{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+.con dl{padding:12px 28px}.con dl div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--k2)}.con dl div:first-child{border:0}
+.con dt{color:var(--k7);font-size:15px}.con dd{font-weight:700;overflow-wrap:anywhere}.con dd.one{white-space:nowrap;overflow-wrap:normal}.con dl div{align-items:baseline}
+footer{position:relative;padding:56px max(5vw,20px) 96px;border-top:1px solid var(--w2);overflow:hidden}
+footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}footer p{font-size:15px;color:var(--w7)}
+/* asystent */
+.fab{position:fixed;right:20px;bottom:18px;z-index:30;width:74px;height:70px;border:0;border-radius:20px;background:none;padding:0;cursor:pointer;transition:transform .2s}.fab:hover{transform:scale(1.06)}.fab svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px rgba(11,15,20,.45))}.fab path{fill:var(--y);stroke:var(--k);stroke-width:3;stroke-linejoin:round}.dt{fill:var(--k)}.fab circle{animation:gad 1.6s ease-in-out infinite}.fab circle:nth-child(2){animation-delay:.18s}.fab circle:nth-child(3){animation-delay:.36s}@keyframes gad{0%,55%,100%{transform:none}25%{transform:translateY(-6px)}}
+.up{position:fixed;right:31px;bottom:102px;z-index:29;width:52px;height:52px;border-radius:50%;border:2px solid var(--y);background:var(--k);color:var(--y);display:grid;place-items:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s}.up.show{opacity:1;visibility:visible;transform:none}.up:hover{background:var(--y);color:var(--k)}.up svg{width:24px;height:24px}
+.lang{flex:none;display:grid;grid-template-columns:44px 44px;gap:3px;padding:3px;border-radius:12px;border:1.5px solid var(--w2);background:rgba(11,15,20,.6)}.lang button{height:38px;padding:0;border:0;border-radius:8px;background:none;font-weight:700;font-size:14px;cursor:pointer;color:var(--w7)}.lang button:hover{color:var(--y)}.lang button[aria-pressed=true]{background:var(--y);color:var(--k)}
+.bot{position:fixed;right:22px;bottom:100px;z-index:31;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100dvh - 124px));display:flex;flex-direction:column;background:var(--k);color:var(--w);border:1.5px solid var(--y);border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(11,15,20,.7)}
+[hidden]{display:none!important}
+.bot header{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:var(--y);color:var(--k)}.bot header b{display:block;line-height:1.2}.bot header small{font-size:13px}.bot header button{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.log p{max-width:86%;padding:11px 15px;border-radius:14px 14px 14px 4px;background:var(--w2);font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}.log p.u{align-self:flex-end;background:var(--y);color:var(--k);font-weight:600;border-radius:14px 14px 4px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}.chips button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--y);background:none;font-weight:600;font-size:14px;cursor:pointer}.chips button:hover{background:var(--y);color:var(--k)}
+.bot form{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--w2)}.bot input{flex:1;height:48px;border-radius:10px;border:1.5px solid var(--w2);background:var(--w1);padding:0 14px;font-size:16px}.bot form button{width:48px;height:48px;border:0;border-radius:10px;background:var(--y);color:var(--k);font-size:22px;cursor:pointer}
+@media(max-width:1260px){.nav ul{display:none}.lang{margin-left:auto}.burger{display:grid}.nav.open ul{display:grid;gap:0;position:absolute;inset:84px 0 auto;margin:0;padding:8px max(5vw,20px) 22px;background:rgba(11,15,20,.98);border-bottom:1px solid var(--w2)}.nav.open li a{display:block;padding:14px 0;font-size:18px}.nav .in{gap:14px}}
+@media(max-width:1020px){.con{grid-template-columns:minmax(0,1fr)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}.steps::before{display:none}.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs .job:first-child{grid-column:1/-1}}
+@media(max-width:860px){.hero{padding-top:104px;min-height:0}.hero>.in,.who,.calc,.faq,.con{grid-template-columns:minmax(0,1fr)}.stage{height:min(96vw,460px);min-height:320px}}
+@media(max-width:600px){body{font-size:16px}.logo svg{width:132px}.nav .btn{display:none}.res{gap:10px}.res dt{font-size:13px}.res dd{font-size:18px}.grid,.jobs,.steps{grid-template-columns:minmax(0,1fr)}.job{min-height:250px}.cta .btn{width:100%}.con dl{padding:8px 16px}.con dl div{grid-template-columns:54px minmax(0,1fr);gap:8px}.con dt{font-size:14px}.con dd{font-size:clamp(13px,4.1vw,16px)}.roof div{gap:4px}.fab{right:12px;bottom:14px;width:68px;height:64px}.up{right:20px;bottom:90px}.bot{right:16px;bottom:90px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lg" viewBox="36 36 1650 612">
+<path fill="currentColor" fill-rule="evenodd" d="M97 241H282L273 277H145L137 306H251L242 342H126L118 371H243L233 408H48ZM277 241H362L327 369H440L430 407H260ZM555 241H617L662 317 630 357 592 300 561 405H510ZM890 241H942L985 402H937L928 372H846L819 403H767ZM907 284L869 338H919ZM1166 253L1150 284C1136 277 1120 273 1100 273 1076 273 1062 280 1062 289 1062 297 1074 298 1100 301 1140 305 1163 316 1163 344 1163 382 1130 404 1076 404 1044 404 1014 399 995 390L1013 357C1032 366 1056 370 1082 370 1104 370 1114 364 1114 354 1114 345 1104 342 1078 339 1036 335 1012 324 1012 296 1012 261 1046 238 1106 238 1130 238 1150 243 1166 253ZM1185 241H1339L1331 277H1280L1251 401H1204L1232 277H1177ZM1353 241H1497L1489 277H1394L1387 303H1475L1467 337H1380L1373 365H1471L1463 401H1319ZM1519 241H1625C1655 241 1673 256 1673 283 1673 317 1653 340 1622 350L1649 400H1602L1575 354H1543L1530 400H1486ZM1557 277L1547 317H1596C1615 317 1626 308 1626 294 1626 283 1618 277 1604 277Z"/>
+<path fill="#FFC107" fill-rule="evenodd" d="M809 203L750 240 620 349 626 358H650L543 532 729 323 709 404H760ZM503 217C640 108 820 48 1000 48 1140 48 1260 95 1329 176 1250 104 1150 70 1040 70 880 70 720 118 581 215ZM237 462C300 570 440 637 620 637 740 637 850 608 943 565 850 590 740 606 640 607 460 606 320 560 237 462ZM712 451H793L789 466H733L729 483H781L777 498H725L720 515H777L773 530H691ZM1044 451H1125L1121 466H1065L1061 483H1113L1109 498H1057L1052 515H1109L1105 530H1023ZM870 450H891L934 499 947 450H968L947 530H927L884 480 871 530H850ZM1193 450H1250C1269 450 1279 457 1279 470 1279 486 1268 497 1247 501L1264 530H1240L1223 505H1200L1193 530H1172ZM1211 466L1205 489H1235C1247 489 1254 484 1254 475 1254 469 1250 466 1241 466ZM1434 457L1427 471C1417 467 1407 465 1396 465 1370 465 1356 478 1356 495 1356 509 1367 515 1385 515 1394 515 1402 514 1407 512L1411 498H1386L1390 484H1432L1422 521C1410 527 1396 531 1380 531 1350 531 1332 519 1332 497 1332 469 1356 449 1394 449 1411 449 1425 452 1434 457ZM1498 450H1520L1542 482 1573 450H1597L1547 500 1539 530H1518L1526 500Z"/></symbol>
+<symbol id="bolt" viewBox="0 0 30 38"><path fill="currentColor" d="M30 0 23 4.3 8.8 16.8l.6 1h2.9L0 38 21.3 13.8 19 23h5.8z"/></symbol>
+<pattern id="dg" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#E6E8EB" opacity=".2"/></pattern>
+</defs></svg>
+
+<header class="nav" id="nav"><div class="in">
+<a class="logo" href="#top" aria-label="El Master Energy, początek strony"><svg viewBox="0 0 1650 612" aria-hidden="true"><use href="#lg"/></svg></a>
+<ul id="menu"><li><a href="#oferta">Oferta</a></li><li><a href="#dla-kogo">Dla kogo</a></li><li><a href="#kalkulator">Kalkulator PV</a></li><li><a href="#realizacje">Realizacje</a></li><li><a href="#pytania">Pytania</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+<div class="lang" role="group" aria-label="Wybór języka"><button type="button" data-l="pl" lang="pl" aria-label="Polski" aria-pressed="true">PL</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+<button class="btn ask" type="button" aria-label="Zapytaj o wycenę">Zapytaj<span>&nbsp;o wycenę</span></button>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1.5h22M0 8h22M0 14.5h22" stroke="currentColor" stroke-width="2.4"/></svg></button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="in">
+<div><p class="from"><svg aria-hidden="true"><use href="#bolt"/></svg>Firma elektryczna z Sosnowca</p>
+<h1>Instalacje elektryczne, fotowoltaika i magazyny energii</h1>
+<p class="lead">Wykonujemy instalacje w domach, firmach i na budowach. Od rozdzielnicy i oświetlenia, przez panele na dachu, po ładowarkę do auta i automatykę budynku.</p>
+<div class="cta"><button class="btn ask" type="button">Zapytaj o wycenę</button><a class="btn line" href="#oferta">Zobacz ofertę</a></div></div>
+<div class="stage"><canvas id="core" role="img" aria-label="Grafika z kropek, która zmienia się w znak El Master Energy, słup energetyczny, panele fotowoltaiczne oraz ładowarkę z magazynem energii"></canvas><p id="cap" aria-hidden="true"></p></div>
+</div><svg class="stripes" preserveAspectRatio="xMaxYMax slice" viewBox="0 0 1600 56" aria-hidden="true"><path fill="#E6E8EB" opacity=".22" d="M1216 56 1262 0h76l-46 56z"/><path fill="#FFC107" d="M1316 56 1362 0h238v56z"/><path fill="#E6E8EB" opacity=".1" d="M1146 56 1192 0h46l-46 56z"/></svg></section>
+
+<section class="band light" id="oferta"><div class="in"><h2>Sześć obszarów, jeden wykonawca</h2><p class="lead">Możesz zlecić pojedynczą usługę albo całość: okablowanie, źródło energii, jej magazynowanie i sterowanie.</p><div class="grid" id="srv"></div></div></section>
+
+<section class="band" id="dla-kogo"><div class="in who"><div><h2>Dom, firma czy cała inwestycja</h2><p class="lead">Wybierz, co budujesz albo modernizujesz. Pokażemy typowy zakres prac.</p><div class="tabs" role="tablist" aria-label="Rodzaj klienta" id="tabs"></div></div><div class="tile pane" id="pane" role="tabpanel" aria-live="polite"></div></div></section>
+
+<section class="band yellow" id="kalkulator"><div class="in calc"><div><h2>Jaka fotowoltaika pokryje Twoje zużycie?</h2><p class="lead">Roczne zużycie prądu znajdziesz na rachunku lub w koncie u sprzedawcy energii.</p>
+<label for="use">Roczne zużycie</label><output class="big" id="useO" for="use">4 500 kWh</output><input type="range" id="use" min="1000" max="18000" step="250" value="4500">
+<dl class="res"><div><dt>Moc instalacji</dt><dd id="rK"></dd></div><div><dt>Panele 450 W</dt><dd id="rP"></dd></div><div><dt>Miejsce na dachu</dt><dd id="rM"></dd></div></dl>
+<button class="btn" type="button" id="calcAsk">Zapytaj o taką instalację</button>
+<p class="note">Wynik orientacyjny: około 1000 kWh rocznie z 1 kWp i około 2 m² na panel. Dokładny dobór zależy od dachu, zacienienia i godzin zużycia.</p></div>
+<div class="roof"><div id="roof" aria-hidden="true"></div><p>Każde pole to jeden panel 450 W.</p></div></div></section>
+
+<section class="band" id="przebieg"><div class="in"><h2>Od pierwszego pytania do odbioru</h2><ol class="steps"><li><h3>Zapytanie</h3><p>Opisujesz, co trzeba zrobić, gdzie i na kiedy. Wystarczy kilka odpowiedzi w asystencie.</p></li><li><h3>Wizja i wycena</h3><p>Oglądamy miejsce, sprawdzamy rozdzielnicę i przyłącze, ustalamy zakres i cenę.</p></li><li><h3>Montaż</h3><p>Wykonujemy prace w ustalonym terminie i na bieżąco mówimy, na jakim są etapie.</p></li><li><h3>Pomiary i odbiór</h3><p>Sprawdzamy instalację, przekazujemy protokoły i pokazujemy, jak z niej korzystać.</p></li></ol></div></section>
+
+<section class="band light" id="realizacje"><div class="in"><h2>Realizacje</h2><p class="lead">Tu pojawią się zdjęcia i krótkie opisy wykonanych prac.</p><div class="jobs" id="jobs"></div></div></section>
+
+<section class="band" id="pytania"><div class="in faq"><div><h2>Częste pytania</h2><p class="lead">Nie ma tu Twojego? Zadaj je w asystencie.</p></div><div>
+<details open><summary>Jak często trzeba sprawdzać instalację elektryczną?</summary><p>Prawo budowlane wymaga okresowej kontroli budynku co najmniej raz na 5 lat, a jej częścią jest badanie instalacji elektrycznej. Za kontrolę odpowiada właściciel lub zarządca. Warto mieć z niej protokół, bo może o niego zapytać ubezpieczyciel.</p></details>
+<details><summary>Czy fotowoltaikę trzeba gdzieś zgłosić?</summary><p>Mikroinstalację, czyli taką do 50 kW, zgłasza się operatorowi sieci. Instalacja o mocy powyżej 6,5 kW wymaga też uzgodnienia projektu z rzeczoznawcą do spraw zabezpieczeń przeciwpożarowych i zawiadomienia straży pożarnej.</p></details>
+<details><summary>Po co magazyn energii do paneli?</summary><p>Panele produkują najwięcej w środku dnia, a dom zużywa dużo prądu rano i wieczorem. Magazyn przechowuje nadwyżkę na później. Przy odpowiednim falowniku może też zasilić wybrane obwody, gdy zabraknie prądu w sieci.</p></details>
+<details><summary>Czy do ładowarki samochodowej potrzebna jest większa moc przyłączeniowa?</summary><p>Nie zawsze. Zależy to od mocy ładowarki i od tego, co działa w domu w tym samym czasie. Sterowanie mocą potrafi ograniczyć ładowanie, gdy inne urządzenia pobierają dużo prądu. Sprawdzamy to przed wyceną.</p></details>
+<details><summary>Nie ma prądu w całej okolicy. Do kogo dzwonić?</summary><p>Awarię sieci zgłasza się do pogotowia energetycznego pod numerem 991. Jeśli sąsiedzi mają prąd, a Ty nie, problem jest najpewniej w Twojej instalacji lub zabezpieczeniach.</p></details>
+</div></div></section>
+
+<section class="band light" id="kontakt"><div class="in con"><div><h2>Opowiedz, co trzeba zrobić</h2><p class="lead">Asystent zada kilka krótkich pytań i zbierze wszystko, co jest potrzebne do wyceny.</p><div class="cta"><button class="btn ask" type="button">Zacznij zapytanie</button></div></div>
+<dl class="tile"><div><dt>Telefon</dt><dd>do uzupełnienia</dd></div><div><dt>E-mail</dt><dd>do uzupełnienia</dd></div><div><dt>Adres</dt><dd>Sosnowiec, woj. śląskie</dd></div><div><dt>Strona</dt><dd class="one">www.elmasterenergy.pl</dd></div></dl></div></section>
+</main>
+<footer><div class="in"><svg width="210" viewBox="0 0 1650 612" role="img" aria-label="El Master Energy"><use href="#lg"/></svg><p>Instalacje elektryczne, OZE, magazyny energii, ładowarki, automatyka i BMS, generalne wykonawstwo</p></div><svg class="stripes" style="height:34px" preserveAspectRatio="xMinYMax slice" viewBox="0 0 1600 34" aria-hidden="true"><path fill="#FFC107" d="M0 34V0h210l-28 34z"/><path fill="#E6E8EB" opacity=".22" d="M202 34 230 0h60l-28 34z"/></svg></footer>
+
+<button class="fab" id="fab" type="button" aria-label="Otwórz czat" aria-expanded="false" aria-controls="bot"><svg viewBox="0 0 72 68" aria-hidden="true"><path d="M20 3h32a17 17 0 0 1 17 17v13a17 17 0 0 1-17 17H33L17 64V49.700A17 17 0 0 1 3 33V20A17 17 0 0 1 20 3z"/><g class="dt"><circle cx="22" cy="26.500" r="4.600"/><circle cx="36" cy="26.500" r="4.600"/><circle cx="50" cy="26.500" r="4.600"/></g></svg></button>
+<button class="up" id="up" type="button" aria-label="Na górę strony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<section class="bot" id="bot" role="dialog" aria-label="Asystent wyceny" hidden><header><svg width="38" height="36" viewBox="0 0 72 68" aria-hidden="true"><path d="M20 3h32a17 17 0 0 1 17 17v13a17 17 0 0 1-17 17H33L17 64V49.700A17 17 0 0 1 3 33V20A17 17 0 0 1 20 3z"/><g fill="#FFC107"><circle cx="22" cy="26.500" r="4.600"/><circle cx="36" cy="26.500" r="4.600"/><circle cx="50" cy="26.500" r="4.600"/></g></svg><div><b>Asystent El Master Energy</b><small>Kilka pytań do wyceny</small></div><button type="button" id="botX" aria-label="Zamknij">×</button></header><div class="log" id="log" aria-live="polite"></div><div class="chips" id="chips"></div><form id="bf"><input id="bi" autocomplete="off" maxlength="500" aria-label="Twoja odpowiedź" placeholder="Wpisz odpowiedź"><button aria-label="Wyślij odpowiedź">→</button></form></section>
+
+<script>
+{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---------- angielski: polski tekst po lewej, tłumaczenie po prawej ----------
+const EN={"Oferta":"Services",
+"Dla kogo":"Who we help",
+"Kalkulator PV":"Solar calculator",
+"Realizacje":"Projects",
+"Pytania":"FAQ",
+"Kontakt":"Contact",
+"Zapytaj":"Ask",
+"o wycenę":"for a quote",
+"Zapytaj o wycenę":"Ask for a quote",
+"Zobacz ofertę":"See our services",
+"Firma elektryczna z Sosnowca":"Electrical company from Sosnowiec, Poland",
+"Instalacje elektryczne, fotowoltaika i magazyny energii":"Electrical installations, solar and energy storage",
+"Wykonujemy instalacje w domach, firmach i na budowach. Od rozdzielnicy i oświetlenia, przez panele na dachu, po ładowarkę do auta i automatykę budynku.":"We work in homes, businesses and on construction sites. From distribution boards and lighting, through rooftop solar, to car chargers and building automation.",
+"Sześć obszarów, jeden wykonawca":"Six areas, one contractor",
+"Możesz zlecić pojedynczą usługę albo całość: okablowanie, źródło energii, jej magazynowanie i sterowanie.":"Order a single service or the whole package: wiring, power generation, storage and control.",
+"Instalacje elektryczne":"Electrical installations",
+"Nowe instalacje, wymiana starych i rozbudowa istniejących.":"New installations, rewiring and extensions of existing ones.",
+"Rozdzielnice i zabezpieczenia":"Distribution boards and protection",
+"Gniazda, oświetlenie, siła":"Sockets, lighting, three-phase power",
+"Pomiary i przeglądy":"Testing and inspections",
+"OZE i fotowoltaika":"Renewables and solar",
+"Panele na dachu lub gruncie razem z falownikiem i zabezpieczeniami.":"Roof or ground-mounted panels with inverter and protection.",
+"Dobór mocy do zużycia":"System sized to your usage",
+"Montaż i uruchomienie":"Installation and commissioning",
+"Dokumenty do operatora sieci":"Paperwork for the grid operator",
+"Magazyny energii":"Energy storage",
+"Prąd z dnia zostaje na wieczór i na przerwy w dostawie.":"Daytime power kept for the evening and for outages.",
+"Dobór pojemności":"Choosing the right capacity",
+"Współpraca z fotowoltaiką":"Works with your solar panels",
+"Zasilanie awaryjne obwodów":"Backup power for chosen circuits",
+"Infrastruktura ładowania":"EV charging",
+"Ładowarki do aut w domu, w firmie i na parkingu.":"Car chargers for homes, businesses and car parks.",
+"Stacje ścienne i wolnostojące":"Wall-mounted and free-standing units",
+"Osobny obwód i zabezpieczenia":"Dedicated circuit and protection",
+"Sterowanie mocą ładowania":"Charging power control",
+"Automatyka i BMS":"Automation and BMS",
+"Jedno sterowanie oświetleniem, ogrzewaniem, wentylacją i energią.":"One control for lighting, heating, ventilation and energy.",
+"Szafy sterownicze":"Control panels",
+"Systemy zarządzania budynkiem":"Building management systems",
+"Odczyt zużycia energii":"Energy use monitoring",
+"Generalne wykonawstwo":"General contracting",
+"Prowadzimy całość prac i pilnujemy kolejności na budowie.":"We run the whole job and keep site work in the right order.",
+"Koordynacja ekip":"Coordinating trades",
+"Harmonogram i materiały":"Schedule and materials",
+"Dokumentacja i odbiory":"Documentation and handover",
+"Dom, firma czy cała inwestycja":"A home, a business or a whole development",
+"Wybierz, co budujesz albo modernizujesz. Pokażemy typowy zakres prac.":"Choose what you are building or upgrading to see the typical scope of work.",
+"Dom i mieszkanie":"House or flat",
+"Nowy dom w budowie, remont albo wymiana starej instalacji.":"A new build, a renovation or replacing old wiring.",
+"Instalacja od przyłącza po gniazda i oświetlenie":"Wiring from the supply point to sockets and lighting",
+"Fotowoltaika z magazynem energii":"Solar with energy storage",
+"Ładowarka przy garażu lub miejscu postojowym":"Charger by the garage or parking space",
+"Przegląd i pomiary przed zakupem lub po remoncie":"Inspection and testing before buying or after renovation",
+"Firma i hala":"Business or industrial hall",
+"Zakład, biuro, sklep albo magazyn, gdzie prąd musi po prostu być.":"A factory, office, shop or warehouse where the power simply has to stay on.",
+"Zasilanie maszyn i linii":"Power for machines and production lines",
+"Oświetlenie hal i biur":"Lighting for halls and offices",
+"Fotowoltaika na dachu i magazyn energii":"Rooftop solar and energy storage",
+"Automatyka, BMS i okresowe pomiary":"Automation, BMS and periodic testing",
+"Inwestycja budowlana":"Construction project",
+"Dla deweloperów, generalnych wykonawców i wspólnot.":"For developers, main contractors and housing associations.",
+"Instalacje w budynkach wielorodzinnych":"Installations in apartment buildings",
+"Części wspólne, garaże i stacje ładowania":"Common areas, garages and charging points",
+"Zasilanie placu budowy":"Temporary site power",
+"Dokumentacja i udział w odbiorach":"Documentation and attending handovers",
+"Jaka fotowoltaika pokryje Twoje zużycie?":"What size of solar covers your usage?",
+"Roczne zużycie prądu znajdziesz na rachunku lub w koncie u sprzedawcy energii.":"You will find your yearly usage on your bill or in your supplier account.",
+"Roczne zużycie":"Yearly usage",
+"Moc instalacji":"System size",
+"Panele 450 W":"450 W panels",
+"Miejsce na dachu":"Roof space",
+"Zapytaj o taką instalację":"Ask about this system",
+"Wynik orientacyjny: około 1000 kWh rocznie z 1 kWp i około 2 m² na panel. Dokładny dobór zależy od dachu, zacienienia i godzin zużycia.":"An estimate for Poland: about 1,000 kWh a year from 1 kWp and about 2 m² per panel. The exact size depends on your roof, shading and when you use power.",
+"Każde pole to jeden panel 450 W.":"Each field is one 450 W panel.",
+"Od pierwszego pytania do odbioru":"From first question to handover",
+"Zapytanie":"Enquiry",
+"Opisujesz, co trzeba zrobić, gdzie i na kiedy. Wystarczy kilka odpowiedzi w asystencie.":"Tell us what needs doing, where and by when. A few answers in the chat are enough.",
+"Wizja i wycena":"Site visit and quote",
+"Oglądamy miejsce, sprawdzamy rozdzielnicę i przyłącze, ustalamy zakres i cenę.":"We look at the site, check the board and supply, and agree the scope and price.",
+"Montaż":"Installation",
+"Wykonujemy prace w ustalonym terminie i na bieżąco mówimy, na jakim są etapie.":"We do the work on the agreed dates and keep you posted on progress.",
+"Pomiary i odbiór":"Testing and handover",
+"Sprawdzamy instalację, przekazujemy protokoły i pokazujemy, jak z niej korzystać.":"We test the installation, hand over the reports and show you how to use it.",
+"Tu pojawią się zdjęcia i krótkie opisy wykonanych prac.":"Photos and short descriptions of completed work will appear here.",
+"Instalacja i rozdzielnica":"Wiring and distribution board",
+"Fotowoltaika":"Solar panels",
+"Stacja ładowania":"Charging station",
+"Miejsce na zdjęcie i opis":"Space for a photo and description",
+"Częste pytania":"Common questions",
+"Nie ma tu Twojego? Zadaj je w asystencie.":"Can’t find yours? Ask it in the chat.",
+"Jak często trzeba sprawdzać instalację elektryczną?":"How often must an electrical installation be inspected?",
+"Prawo budowlane wymaga okresowej kontroli budynku co najmniej raz na 5 lat, a jej częścią jest badanie instalacji elektrycznej. Za kontrolę odpowiada właściciel lub zarządca. Warto mieć z niej protokół, bo może o niego zapytać ubezpieczyciel.":"Polish building law requires a periodic building inspection at least every 5 years, and testing the electrical installation is part of it. The owner or manager is responsible. Keep the report, as your insurer may ask for it.",
+"Czy fotowoltaikę trzeba gdzieś zgłosić?":"Does solar have to be registered?",
+"Mikroinstalację, czyli taką do 50 kW, zgłasza się operatorowi sieci. Instalacja o mocy powyżej 6,5 kW wymaga też uzgodnienia projektu z rzeczoznawcą do spraw zabezpieczeń przeciwpożarowych i zawiadomienia straży pożarnej.":"In Poland, a micro-installation of up to 50 kW is reported to the grid operator. Above 6.5 kW, the design must also be agreed with a fire safety expert and the fire service notified.",
+"Po co magazyn energii do paneli?":"Why add a battery to solar panels?",
+"Panele produkują najwięcej w środku dnia, a dom zużywa dużo prądu rano i wieczorem. Magazyn przechowuje nadwyżkę na później. Przy odpowiednim falowniku może też zasilić wybrane obwody, gdy zabraknie prądu w sieci.":"Panels produce most at midday, while a home uses a lot of power in the morning and evening. A battery keeps the surplus for later. With the right inverter it can also power chosen circuits when the grid goes down.",
+"Czy do ładowarki samochodowej potrzebna jest większa moc przyłączeniowa?":"Does a car charger need a bigger supply?",
+"Nie zawsze. Zależy to od mocy ładowarki i od tego, co działa w domu w tym samym czasie. Sterowanie mocą potrafi ograniczyć ładowanie, gdy inne urządzenia pobierają dużo prądu. Sprawdzamy to przed wyceną.":"Not always. It depends on the charger’s power and on what else runs at the same time. Power control can slow charging down when other appliances draw a lot. We check this before quoting.",
+"Nie ma prądu w całej okolicy. Do kogo dzwonić?":"The whole area has no power. Who do I call?",
+"Awarię sieci zgłasza się do pogotowia energetycznego pod numerem 991. Jeśli sąsiedzi mają prąd, a Ty nie, problem jest najpewniej w Twojej instalacji lub zabezpieczeniach.":"In Poland, report grid faults to the power emergency line on 991. If your neighbours have power and you do not, the problem is most likely in your own installation or fuses.",
+"Opowiedz, co trzeba zrobić":"Tell us what needs doing",
+"Asystent zada kilka krótkich pytań i zbierze wszystko, co jest potrzebne do wyceny.":"The assistant asks a few short questions and collects everything needed for a quote.",
+"Zacznij zapytanie":"Start an enquiry",
+"Telefon":"Phone",
+"E-mail":"Email",
+"Adres":"Address",
+"Strona":"Website",
+"do uzupełnienia":"to be added",
+"Sosnowiec, woj. śląskie":"Sosnowiec, Silesia, Poland",
+"Instalacje elektryczne, OZE, magazyny energii, ładowarki, automatyka i BMS, generalne wykonawstwo":"Electrical installations, renewables, energy storage, EV charging, automation and BMS, general contracting",
+"Asystent El Master Energy":"El Master Energy assistant",
+"Kilka pytań do wyceny":"A few questions for your quote",
+"El Master Energy, początek strony":"El Master Energy, top of page",
+"Rodzaj klienta":"Type of client",
+"Asystent wyceny":"Quote assistant",
+"Otwórz czat":"Open chat",
+"Zamknij":"Close",
+"Twoja odpowiedź":"Your answer",
+"Wpisz odpowiedź":"Type your answer",
+"Wyślij odpowiedź":"Send answer",
+"Na górę strony":"Back to top",
+"Wybór języka":"Language",
+"Grafika z kropek, która zmienia się w znak El Master Energy, słup energetyczny, panele fotowoltaiczne oraz ładowarkę z magazynem energii":"Dot graphic that changes into the El Master Energy mark, a power pylon, solar panels and a charger with a battery",
+"Sieci i instalacje elektryczne":"Power networks and installations",
+"Ładowanie i magazyny energii":"EV charging and energy storage",
+"Dzień dobry! Pomogę zebrać informacje do wyceny.":"Hello! I will help collect the details for your quote.",
+"Czego dotyczy zapytanie?":"What is your enquiry about?",
+"Coś innego":"Something else",
+"Gdzie będą wykonywane prace?":"Where will the work be done?",
+"Dom":"House",
+"Mieszkanie":"Flat",
+"Firma lub hala":"Business or hall",
+"Plac budowy":"Construction site",
+"Co trzeba zrobić? Opisz w jednym lub dwóch zdaniach albo kliknij Pomiń.":"What needs doing? Describe it in a sentence or two, or press Skip.",
+"Pomiń":"Skip",
+"W jakiej miejscowości?":"In which town?",
+"Na kiedy?":"When do you need it?",
+"Jak najszybciej":"As soon as possible",
+"W ciągu miesiąca":"Within a month",
+"W ciągu 3 miesięcy":"Within 3 months",
+"Dopiero planuję":"Just planning",
+"Jak masz na imię? Możesz też podać nazwę firmy.":"What is your name? You can give a company name too.",
+"Pod jaki numer lub e-mail mamy odpowiedzieć?":"Which number or email should we reply to?",
+"To jest szkic strony, więc zapytanie nie zostało nigdzie wysłane.":"This is a draft website, so your enquiry has not been sent anywhere.",
+"Zacznij od nowa":"Start again",
+"Dziękuję! Oto podsumowanie:":"Thank you! Here is the summary:",
+"Usługa":"Service",
+"Miejsce":"Place",
+"Zakres prac":"Scope of work",
+"Miejscowość":"Town",
+"Termin":"Timing",
+"Imię":"Name"};
+let LANG='pl';try{if(localStorage.getItem('elm_lang')==='en')LANG='en'}catch(e){}
+const tr=s=>typeof s==='function'?s():LANG==='en'&&Object.hasOwn(EN,s)?EN[s]:s;
+// ---------- treść: tu najłatwiej zmieniać teksty ----------
+const ic=p=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p}</svg>`;
+const SRV=[
+ ['Instalacje elektryczne','Nowe instalacje, wymiana starych i rozbudowa istniejących.',['Rozdzielnice i zabezpieczenia','Gniazda, oświetlenie, siła','Pomiary i przeglądy'],'<path d="M29 4 11 27h11l-4 17 19-24H25z"/>'],
+ ['OZE i fotowoltaika','Panele na dachu lub gruncie razem z falownikiem i zabezpieczeniami.',['Dobór mocy do zużycia','Montaż i uruchomienie','Dokumenty do operatora sieci'],'<path d="M10 20h28l6 20H4zM24 20v20M7.500 30h33M17 20l-3 20M31 20l3 20"/><circle cx="36" cy="9" r="4"/><path d="M36 1v1M44 9h1M27 9h1M42 3l-.7.7M30 3l.7.7"/>'],
+ ['Magazyny energii','Prąd z dnia zostaje na wieczór i na przerwy w dostawie.',['Dobór pojemności','Współpraca z fotowoltaiką','Zasilanie awaryjne obwodów'],'<rect x="5" y="13" width="38" height="28" rx="3"/><path d="M11 13V8h7v5M30 13V8h7v5M26 18l-8 10h6l-2 8 8-10h-6z"/>'],
+ ['Infrastruktura ładowania','Ładowarki do aut w domu, w firmie i na parkingu.',['Stacje ścienne i wolnostojące','Osobny obwód i zabezpieczenia','Sterowanie mocą ładowania'],'<path d="M8 43V8a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v35M4 43h28M12 10h12v8H12zM19 22l-4 6h6l-3 7"/><path d="M28 24h4a3 3 0 0 1 3 3v7a3.500 3.500 0 0 0 7 0V21M38 14v-4M44 14v-4M36 14h10v3a5 5 0 0 1-10 0z"/>'],
+ ['Automatyka i BMS','Jedno sterowanie oświetleniem, ogrzewaniem, wentylacją i energią.',['Szafy sterownicze','Systemy zarządzania budynkiem','Odczyt zużycia energii'],'<circle cx="24" cy="24" r="7"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.900 9.900l4.200 4.200M33.900 33.900l4.200 4.200M9.900 38.100l4.200-4.200M33.900 14.100l4.200-4.200"/><circle cx="24" cy="24" r="14"/>'],
+ ['Generalne wykonawstwo','Prowadzimy całość prac i pilnujemy kolejności na budowie.',['Koordynacja ekip','Harmonogram i materiały','Dokumentacja i odbiory'],'<path d="M5 36h38v5H5zM8 36v-5a16 16 0 0 1 32 0v5M19 16v11M29 16v11M19 16a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3"/>']];
+const WHO=[
+ ['Dom i mieszkanie','Nowy dom w budowie, remont albo wymiana starej instalacji.',['Instalacja od przyłącza po gniazda i oświetlenie','Fotowoltaika z magazynem energii','Ładowarka przy garażu lub miejscu postojowym','Przegląd i pomiary przed zakupem lub po remoncie']],
+ ['Firma i hala','Zakład, biuro, sklep albo magazyn, gdzie prąd musi po prostu być.',['Zasilanie maszyn i linii','Oświetlenie hal i biur','Fotowoltaika na dachu i magazyn energii','Automatyka, BMS i okresowe pomiary']],
+ ['Inwestycja budowlana','Dla deweloperów, generalnych wykonawców i wspólnot.',['Instalacje w budynkach wielorodzinnych','Części wspólne, garaże i stacje ładowania','Zasilanie placu budowy','Dokumentacja i udział w odbiorach']]];
+const JOB=['Instalacja i rozdzielnica','Fotowoltaika','Stacja ładowania'];
+$('#srv').innerHTML=SRV.map(s=>`<article class="tile srv">${ic(s[3])}<h3>${s[0]}</h3><p>${s[1]}</p><ul>${s[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#jobs').innerHTML=JOB.map(j=>`<article class="tile job"><svg preserveAspectRatio="xMaxYMin slice" viewBox="0 0 400 330" aria-hidden="true"><rect width="400" height="330" fill="url(#dg)"/><path fill="#E6E8EB" opacity=".18" d="M214 190 372 0h60L274 190z"/><path fill="#FFC107" d="M290 190 448 0h90L380 190z"/></svg><h3>${j}</h3><small>Miejsce na zdjęcie i opis</small></article>`).join('');
+let curTab=0;const tab=i=>{curTab=i;[...$('#tabs').children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});const w=WHO[i];$('#pane').innerHTML=`<h3>${tr(w[0])}</h3><p>${tr(w[1])}</p><ul>${w[2].map(x=>`<li>${tr(x)}</li>`).join('')}</ul>`};
+$('#tabs').innerHTML=WHO.map((w,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="pane">${w[0]}</button>`).join('');
+[...$('#tabs').children].forEach((b,i)=>{b.onclick=()=>tab(i);b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=(i+d+3)%3;tab(n);$('#tab'+n).focus()}}});tab(0);
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.tile');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
+// ---------- nagłówek ----------
+const nav=$('#nav'),menu=o=>{nav.classList.toggle('open',o);$('#burger').setAttribute('aria-expanded',o)};
+$('#burger').onclick=()=>menu(!nav.classList.contains('open'));$('#menu').onclick=()=>menu(false);
+const up=()=>$('#up').classList.toggle('show',scrollY>innerHeight*.7&&$('#bot').hidden),onS=()=>{nav.classList.toggle('on',scrollY>30);up()};addEventListener('scroll',onS,{passive:true});onS();
+$('#up').onclick=()=>{scrollTo({top:0,behavior:RM?'auto':'smooth'});$('.logo').focus({preventScroll:true})};
+// ---------- kalkulator ----------
+const nf=n=>n.toLocaleString(LANG==='en'?'en-GB':'pl-PL',{useGrouping:'always'}),use=$('#use'),roof=$('#roof');roof.innerHTML='<i></i>'.repeat(40);
+const calc=()=>{const u=+use.value,p=Math.ceil(u/450),k=p*.45;$('#useO').textContent=nf(u)+' kWh';$('#rK').textContent=nf(+k.toFixed(1))+' kWp';$('#rP').textContent=p+(LANG==='en'?'':' szt.');$('#rM').textContent=(LANG==='en'?'~':'ok. ')+p*2+' m²';[...roof.children].forEach((e,i)=>e.className=i<p?'p':'')};use.oninput=calc;calc();
+// ---------- asystent ----------
+const Q=[['Usługa','Czego dotyczy zapytanie?',[...SRV.map(s=>s[0]),'Coś innego']],['Miejsce','Gdzie będą wykonywane prace?',['Dom','Mieszkanie','Firma lub hala','Plac budowy']],['Zakres prac','Co trzeba zrobić? Opisz w jednym lub dwóch zdaniach albo kliknij Pomiń.',['Pomiń']],['Miejscowość','W jakiej miejscowości?',['Sosnowiec']],['Termin','Na kiedy?',['Jak najszybciej','W ciągu miesiąca','W ciągu 3 miesięcy','Dopiero planuję']],['Imię','Jak masz na imię? Możesz też podać nazwę firmy.',[]],['Kontakt','Pod jaki numer lub e-mail mamy odpowiedzieć?',[]]];
+let k=0,ans={},begun=false;const bot=$('#bot'),log=$('#log'),chips=$('#chips'),bi=$('#bi');
+// wpisy i przyciski trzymamy w oryginale, żeby zmiana języka w trakcie rozmowy nic nie skasowała
+let H=[],C=[[],null];const put=([t,u])=>{const p=document.createElement('p');if(u)p.className='u';p.textContent=tr(t);log.append(p)},end=()=>{log.scrollTop=log.scrollHeight};
+const say=(t,u)=>{H.push([t,u]);put([t,u]);end()};
+const chip=(a,f)=>{C=[a,f];chips.textContent='';for(const t of a){const b=document.createElement('button');b.type='button';b.textContent=tr(t);b.onclick=()=>f(t);chips.append(b)}end()};
+const ask=()=>{if(k<Q.length){say(Q[k][1]);chip(Q[k][2],reply)}else{const A=ans;say(()=>tr('Dziękuję! Oto podsumowanie:')+'\n'+Q.map(q=>tr(q[0])+': '+tr(A[q[0]])).join('\n'));say('To jest szkic strony, więc zapytanie nie zostało nigdzie wysłane.');chip(['Zacznij od nowa'],()=>begin())}};
+const reply=v=>{v=v.trim();if(!v||k>=Q.length)return;say(v,1);ans[Q[k][0]]=v==='Pomiń'?'-':v;k++;bi.value='';ask()};
+const begin=s=>{log.textContent='';H=[];k=0;ans={};begun=true;say('Dzień dobry! Pomogę zebrać informacje do wyceny.');if(s){ans[Q[0][0]]=s;k=1;say(s,1)}ask()};
+const open=(o,s)=>{bot.hidden=!o;up();$('#fab').setAttribute('aria-expanded',o);if(o){if(s||!begun)begin(s);if(matchMedia('(pointer:fine)').matches)bi.focus()}};
+$('#fab').onclick=()=>open(bot.hidden);$('#botX').onclick=()=>{open(false);$('#fab').focus()};bot.onkeydown=e=>{if(e.key==='Escape'){open(false);$('#fab').focus()}};
+$('#bf').onsubmit=e=>{e.preventDefault();reply(bi.value)};document.querySelectorAll('.ask').forEach(b=>b.onclick=()=>open(true));
+$('#calcAsk').onclick=()=>{const u=+use.value,w=+(Math.ceil(u/450)*.45).toFixed(1);open(true,()=>LANG==='en'?`Solar, about ${nf(w)} kWp (${nf(u)} kWh a year)`:`Fotowoltaika, ok. ${nf(w)} kWp (${nf(u)} kWh rocznie)`)};
+// ---------- przełączanie języka ----------
+const TX=[],AT=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,#pane,#log,#chips'))continue;const v=n.nodeValue.trim();if(v&&Object.hasOwn(EN,v))TX.push([n,n.nodeValue,v])}
+ for(const e of document.querySelectorAll('[aria-label],[placeholder]'))for(const a of ['aria-label','placeholder']){const v=e.getAttribute(a);if(v&&Object.hasOwn(EN,v))AT.push([e,a,v])}}
+const setL=l=>{LANG=l;document.documentElement.lang=l;try{localStorage.setItem('elm_lang',l)}catch(e){}for(const [n,o,v] of TX)n.nodeValue=o.replace(v,()=>tr(v));for(const [e,a,v] of AT)e.setAttribute(a,tr(v));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));tab(curTab);calc();log.textContent='';H.forEach(put);chip(...C)};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));if(LANG==='en')setL('en');
+
+// ---------- grafika z kropek ----------
+const N=4600,TAU=Math.PI*2;let sd=91;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+// elementy: każdy ma pole powierzchni i losuje punkt [x,y,z,nx,ny,nz]
+const bar=(a,b,r)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.hypot(...d),u=d.map(v=>v/L),q=Math.abs(u[1])<.9?[0,1,0]:[1,0,0];
+ let p=[u[1]*q[2]-u[2]*q[1],u[2]*q[0]-u[0]*q[2],u[0]*q[1]-u[1]*q[0]];const l=Math.hypot(...p);p=p.map(v=>v/l);const w=[u[1]*p[2]-u[2]*p[1],u[2]*p[0]-u[0]*p[2],u[0]*p[1]-u[1]*p[0]];
+ return [TAU*r*L+.004*L,()=>{const t=rn(),h=rn()*TAU,c=Math.cos(h),s=Math.sin(h),n=[0,1,2].map(i=>p[i]*c+w[i]*s);return [a[0]+d[0]*t+n[0]*r,a[1]+d[1]*t+n[1]*r,a[2]+d[2]*t+n[2]*r,...n]}]};
+const line=(P,r)=>P.slice(1).map((p,i)=>bar(P[i],p,r));
+const boxs=(c,h,cut)=>[0,1,2].flatMap(i=>[-1,1].map(s=>{const a=(i+1)%3,b=(i+2)%3;return [4*h[a]*h[b],()=>{for(;;){const p=[0,0,0],n=[0,0,0];p[i]=c[i]+s*h[i];p[a]=c[a]+(rn()*2-1)*h[a];p[b]=c[b]+(rn()*2-1)*h[b];n[i]=s;if(cut&&i===2&&s>0&&cut.some(P=>inP(P,p[0],p[1])))continue;return [...p,...n]}}]}));
+const edges=(c,h,r)=>{const o=[];for(const i of [0,1,2])for(const s of [-1,1])for(const t of [-1,1]){const a=(i+1)%3,b=(i+2)%3,p=[...c],q=[...c];p[a]+=s*h[a];q[a]+=s*h[a];p[b]+=t*h[b];q[b]+=t*h[b];p[i]-=h[i];q[i]+=h[i];o.push(bar(p,q,r))}return o};
+const ball=(c,r)=>[[4*Math.PI*r*r,()=>{const z=rn()*2-1,h=rn()*TAU,q=Math.sqrt(1-z*z),n=[q*Math.cos(h),z,q*Math.sin(h)];return [c[0]+n[0]*r,c[1]+n[1]*r,c[2]+n[2]*r,...n]}]];
+const inP=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c};
+// wyciągnięty w głąb kształt z płaskiego rysunku
+const extr=(P,z0,d)=>{const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);let A=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length];A+=p[0]*q[1]-q[0]*p[1]});const cw=Math.sign(A);A=Math.abs(A)/2;
+ return [...[-1,1].map(s=>[A,()=>{for(;;){const x=x0+rn()*(x1-x0),y=y0+rn()*(y1-y0);if(inP(P,x,y))return [x,y,z0+s*d,0,0,s]}}]),...P.map((p,i)=>{const q=P[(i+1)%P.length],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1e-6;return [L*2*d,()=>{const t=rn();return [p[0]+dx*t,p[1]+dy*t,z0+(rn()*2-1)*d,cw*dy/L,-cw*dx/L,0]}]})]};
+const bez=(a,b,c,d,n=14)=>Array.from({length:n},(_,i)=>{const t=i/n,u=1-t;return [0,1].map(k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k])});
+// równe rozmieszczenie kropek i połączenie każdej z najbliższymi sąsiadami
+const spread=parts=>{const sum=parts.reduce((s,p)=>s+p[0],0),raw=[];for(const [a,f] of parts){const n=Math.max(2,Math.round(a/sum*36000));for(let i=0;i<n;i++)raw.push(f())}
+ for(let i=raw.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[raw[i],raw[j]]=[raw[j],raw[i]]}
+ const key=(a,b,c)=>((a+600)*1200+b+600)*1200+c+600,cell=(q,r)=>[0,1,2].map(i=>Math.floor(q[i]/r));
+ const near=(g,q,r,f)=>{const c=cell(q,r);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let e=-1;e<2;e++){const L=g.get(key(c[0]+a,c[1]+b,c[2]+e));if(L)for(const p of L)if(f(p))return true}return false};
+ const put=(g,q,r,v)=>{const c=cell(q,r),h=key(...c),L=g.get(h);L?L.push(v):g.set(h,[v])},D=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2;
+ const pick=r=>{const g=new Map(),o=[];for(const q of raw)if(!near(g,q,r,p=>D(p,q)<r*r)){o.push(q);put(g,q,r,q)}return o};
+ let lo=.006,hi=.2,best=null;for(let i=0;i<8;i++){const r=(lo+hi)/2,o=pick(r);if(o.length>N)lo=r;else{hi=r;best=[o,r]}}
+ const [o,r]=best||[pick(hi).slice(0,N),hi];o.sort((a,b)=>b[1]-a[1]);const g=new Map(),cs=r*1.9,L=[];o.forEach((q,i)=>put(g,q,cs,i));
+ o.forEach((q,i)=>{const nb=[];near(g,q,cs,j=>{if(j>i){const d=D(q,o[j]);if(d<(r*1.85)**2)nb.push([d,j])}return false});nb.sort((a,b)=>a[0]-b[0]).slice(0,3).forEach(n=>L.push(i,n[1]))});
+ return {T:Array.from({length:N},(_,i)=>i<o.length?o[i]:o[Math.floor(rn()*o.length)]),L}};
+
+const BOLT=[[809,203],[750,240],[620,349],[626,358],[650,359],[543,532],[729,323],[709,404],[760,404]];
+const blt=(cx,cy,s)=>BOLT.map(p=>[cx+(p[0]-676)*s,cy-(p[1]-367)*s]);
+const ML=[[555,241],[617,241],[662,317],[630,357],[592,300],[561,405],[510,405]],white=p=>p.map(([a,f])=>[a,()=>[...f(),1]]);
+const mk={
+ znak(){const s=1/415,A=p=>[(p[0]-783)*s,(342-p[1])*s*1.22];
+  const up=[...bez([503,217],[640,108],[820,48],[1000,48]),...bez([1000,48],[1140,48],[1260,95],[1329,176]),...bez([1329,176],[1250,104],[1150,70],[1040,70]),...bez([1040,70],[880,70],[720,118],[581,215])].map(A).map(p=>[p[0],p[1]+.46]);
+  const dn=[...bez([237,462],[300,570],[440,637],[620,637]),...bez([620,637],[740,637],[850,608],[943,565]),...bez([943,565],[850,590],[740,606],[640,607]),...bez([640,607],[460,606],[320,560],[237,462])].map(A).map(p=>[p[0],p[1]-.34]);
+  return {parts:[...extr(blt(.1,0,.0057),0,.15),...white(extr(ML.map(p=>[.1+(p[0]-676)*.0057,(367-p[1])*.0057]),0,.15)),...extr(up,0,.07),...extr(dn,0,.07)],cam:0,spin:1,name:'',run:[]}},
+ slup(){const p=[],w=y=>y<.3?.44-(y+1.35)/1.65*.29:.15-(y-.3)/1.05*.11,Y=[-1.35,-.9,-.5,-.15,.12,.3,.52,.74,.96,1.16,1.35],c=(y,i)=>[[-1,-1],[1,-1],[1,1],[-1,1]][i%4].reduce((o,v,k)=>(o[k*2]=v*w(y),o),[0,y,0]);
+  for(let j=0;j<Y.length-1;j++)for(let i=0;i<4;i++){p.push(bar(c(Y[j],i),c(Y[j+1],i),.014),bar(c(Y[j],i),c(Y[j+1],i+1),.007),bar(c(Y[j],i+1),c(Y[j+1],i),.007));if(j)p.push(bar(c(Y[j],i),c(Y[j],i+1),.008))}
+  const run=[];for(const [y,l] of [[.3,.98],[.74,.78],[1.16,.56]])for(const s of [-1,1]){const t=[s*l,y+.02,0],a=w(y),b=w(y+.17);
+   for(const z of [-1,1]){p.push(bar([s*a,y,z*a],t,.011),bar([s*b,y+.17,z*b],t,.011));for(const q of [.33,.66]){const m=[s*(a+(l-a)*q),y+.02*q,z*a*(1-q)],n=[s*(b+(l-b)*q),y+.17-.15*q,z*b*(1-q)];p.push(bar(m,n,.007))}}
+   for(let i=0;i<4;i++)p.push(...ball([t[0],t[1]-.05-i*.042,0],.026));
+   const W=Array.from({length:19},(_,i)=>{const z=-1.5+i/6;return [t[0],t[1]-.2-.2*(1-(1-Math.abs(z)/1.5)**2),z]});p.push(...line(W,.0045));run.push(W)}
+  return {parts:p,cam:.62,name:'Sieci i instalacje elektryczne',run}},
+ panele(){const p=[],a=.56,ca=Math.cos(a),sa=Math.sin(a),pt=(u,v,n=0)=>[u,-.12+v*sa+n*ca,-v*ca+n*sa],run=[];
+  for(let i=0;i<4;i++)for(let j=0;j<2;j++){const u=-1.2+i*.605,v=-.68+j*.69,U=.575,V=.66,g=(x,y)=>pt(u+x*U,v+y*V);
+   for(const [A,B] of [[[0,0],[1,0]],[[1,0],[1,1]],[[1,1],[0,1]],[[0,1],[0,0]]])p.push(bar(g(...A),g(...B),.014));
+   for(const x of [.333,.667])p.push(bar(g(x,0),g(x,1),.004));for(const y of [.2,.4,.6,.8])p.push(bar(g(0,y),g(1,y),.004))}
+  for(const u of [-.95,0,.95]){const f=pt(u,-.5,-.05),b=pt(u,.5,-.05);p.push(bar(f,[f[0],-1.02,f[2]],.02),bar(b,[b[0],-1.02,b[2]],.02),bar([f[0],-1.02,f[2]],[b[0],-1.02,b[2]],.016),bar([f[0],-1,f[2]],b,.01))}
+  const S=[-.72,1.02,-.35];p.push(...ball(S,.2));for(let i=0;i<12;i++){const h=i/12*TAU,c=Math.cos(h),s=Math.sin(h);p.push(bar([S[0]+c*.27,S[1]+s*.27,S[2]],[S[0]+c*(i%2?.34:.4),S[1]+s*(i%2?.34:.4),S[2]],.01))}
+  p.push(...boxs([1.38,-.72,.2],[.13,.2,.07]),...edges([1.38,-.72,.2],[.13,.2,.07],.008));const C=[pt(-1.2,-.7),pt(1.2,-.7),[1.38,-.5,.2]];p.push(bar(C[1],C[2],.008));
+  for(const [u,v] of [[-.6,.1],[.1,.3],[.7,-.1],[-.1,-.3]])run.push([S,pt(u,v)]);run.push(C);
+  return {parts:p,cam:-.42,name:'Fotowoltaika',run}},
+ ladowarka(){const p=[],c=[-.62,-.16,0],h=[.3,.9,.2],B=[.62,-.5,0],H=[.46,.56,.26],b1=blt(-.62,-.3,.0021),b2=blt(.62,-.52,.0026),sc=[[-.8,.28],[-.44,.28],[-.44,.56],[-.8,.56]],ol=(P,z)=>P.map((q,i)=>{const e=P[(i+1)%P.length];return bar([...q,z],[...e,z],.011)});
+  p.push(...boxs(c,h,[b1,sc]),...edges(c,h,.012),...ol(b1,.21),...ol(sc,.21),...boxs([-.62,-1.1,0],[.4,.035,.3]));
+  p.push(...boxs(B,H,[b2]),...edges(B,H,.012),...ol(b2,.27),...boxs([.62,-1.1,0],[.54,.035,.34]));
+  for(const y of [-.02,.06])p.push(bar([.3,y+.02,.0],[.94,y+.02,0],.012));
+  const cab=[...bez([-.32,.22],[.02,.3],[-.2,-.86],[.06,-.84],16),...bez([.06,-.84],[.26,-.82],[.02,-.2],[.16,-.2],10),[.16,-.2]].map(q=>[q[0],q[1],.06]);
+  p.push(...line(cab,.018));return {parts:p,cam:-.34,name:'Ładowanie i magazyny energii',run:[cab],mark:[[b1,.22],[b2,.28],[sc,.22]].map(([P,z])=>P.map(q=>[...q,z]))}}};
+const SH=[],P=Array.from({length:N},()=>[0,0,0]),OFF=Float32Array.from({length:N},()=>rn()*.4),DX=Float32Array.from({length:N*3},()=>rn()*2-1);
+const cv=$('#core'),cap=$('#cap'),PX=new Float32Array(N),PY=new Float32Array(N),PZ=new Float32Array(N),VS=new Uint8Array(N),CW=new Uint8Array(N),HOLD=6500,MO=2300;
+const names=Object.keys(mk),add=i=>{const m=mk[names[i]]();SH.push(Object.assign(m,spread(m.parts)));m.parts=null;if(i<names.length-1)setTimeout(()=>add(i+1),50)};
+let cur=0,nxt=0,m=0,hold=0,last=0,mx=0,my=0,sx=0,sy=0,spT=0,vis=true;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+cv.onclick=()=>{if(m===0&&SH.length>1){hold=-1e9;if(RM)draw(performance.now())}};
+const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
+const draw=t=>{const d=Math.min(devicePixelRatio||1,2.5),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);if(!SH.length)return;
+ const dt=Math.min(60,t-last||0);last=t;if(!hold)hold=t;sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+ if(!RM&&(m>0||(SH.length>1&&t-hold>HOLD))||hold<0){if(m===0)nxt=(cur+1)%SH.length;const was=m;m=RM?1:Math.min(1,m+dt/MO);if(was<.5&&m>=.5&&SH[nxt].spin)spT=t;if(m>=1){cur=nxt;m=0;hold=t}}
+ const a=SH[cur],b=SH[m?nxt:cur],g=m*m*(3-2*m),on=m>.5?b:a;const nm=tr(on.name);if(cap.textContent!==nm)cap.textContent=nm;
+ const su=RM||!spT?1:Math.min(1,(t-spT)/3200),spin=TAU*2*(1-(1-su**1.6)**3);
+ const ay=a.cam*(1-g)+b.cam*g+(RM?0:Math.sin(t/2600)*.26)+sx*.18+spin,ax=.1+(RM?0:Math.sin(t/3300)*.05)+sy*.1,ca=Math.cos(ay),sa=Math.sin(ay),cb=Math.cos(ax),sb=Math.sin(ax),R=Math.min(w/3.05,h/3.35),f=4.6;
+ const pr=(X,Y,Z)=>{const u=X*ca+Z*sa,v=-X*sa+Z*ca,yy=Y*cb-v*sb,z=Y*sb+v*cb,k=f/(f-z);return [w/2+u*R*k,h*.475-yy*R*k,z,k]};
+ const ease=RM?1:Math.min(1,dt*.013);
+ for(let i=0;i<N;i++){let q=(m-OFF[i])/.6;q=q<0?0:q>1?1:q;q=q*q*(3-2*q);const s=a.T[i],e=b.T[i],p=P[i],sw=Math.sin(q*Math.PI)*.17;for(let j=0;j<3;j++)p[j]+=(s[j]*(1-q)+e[j]*q+DX[i*3+j]*sw-p[j])*ease;
+  const nx=s[3]*(1-q)+e[3]*q,ny=s[4]*(1-q)+e[4]*q,nz=s[5]*(1-q)+e[5]*q;CW[i]=(q<.5?s:e)[6]?1:0;VS[i]=ny*sb+(-nx*sa+nz*ca)*cb>-.08?1:0;const o=pr(p[0],p[1],p[2]);PX[i]=o[0];PY[i]=o[1];PZ[i]=o[2]}
+ for(const [S,al] of [[a,1-m*3],[b,m*3-2]]){if(al<=0)continue;x.lineWidth=.6;for(const c of [0,1]){x.strokeStyle=`rgba(${c?'230,232,235':'255,193,7'},${.5*Math.min(1,al)})`;x.beginPath();for(let i=0;i<S.L.length;i+=2){const p=S.L[i],q=S.L[i+1];if(VS[p]&&VS[q]&&(CW[p]&CW[q])===c){x.moveTo(PX[p],PY[p]);x.lineTo(PX[q],PY[q])}}x.stroke()}if(a===b)break}
+ const sc=Math.max(.75,Math.min(1.1,R/185));for(const c of [0,1])for(const l of [0,1]){x.fillStyle=c?(l?'#E6E8EB':'rgba(230,232,235,.62)'):l?'#FFC107':'rgba(255,193,7,.62)';x.beginPath();for(let i=0;i<N;i++){if(!VS[i]||CW[i]!==c||(PZ[i]>0?1:0)!==l)continue;const r=(l?1.2:.95)*sc;x.moveTo(PX[i]+r,PY[i]);x.arc(PX[i],PY[i],r,0,TAU)}x.fill()}
+ // ostry obrys znaków na obudowach
+ if(m===0&&a.mark){x.strokeStyle=`rgba(255,193,7,${RM?1:Math.min(1,(t-hold)/900)})`;x.lineWidth=1.8;x.lineJoin='round';for(const M of a.mark){x.beginPath();M.forEach((q,i)=>{const o=pr(...q);i?x.lineTo(o[0],o[1]):x.moveTo(o[0],o[1])});x.closePath();x.stroke()}}
+ // impulsy prądu płynące po przewodach
+ if(m===0&&!RM){const al=Math.min(1,(t-hold)/900);x.fillStyle=`rgba(230,232,235,${al})`;a.run.forEach((W,n)=>{const sp=.00034;for(let j=0;j<3;j++)for(let tr=0;tr<6;tr++){const u=((t*sp+j/3+n*.13)%1)-tr*.012;if(u<0)continue;const q=u*(W.length-1),i=Math.min(W.length-2,Math.floor(q)),fr=q-i,A=W[i],B=W[i+1],o=pr(A[0]+(B[0]-A[0])*fr,A[1]+(B[1]-A[1])*fr,A[2]+(B[2]-A[2])*fr),r=(2.9-tr*.4)*sc*o[3];x.beginPath();x.arc(o[0],o[1],r,0,TAU);x.fill()}})}
+};
+const loop=t=>{if(vis)draw(t);requestAnimationFrame(loop)};
+setTimeout(()=>{add(0);spT=performance.now()+300;if(RM){const r=()=>draw(performance.now());r();addEventListener('resize',r)}else requestAnimationFrame(loop)},30);
+}
+</script>
+</body>
+</html>
